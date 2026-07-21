@@ -1,5 +1,5 @@
 import * as React from "react";
-import Link from "next/link";
+import Link, { type LinkProps } from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +47,10 @@ export function ButtonLink({
   variant,
   size,
   ...props
-}: React.AnchorHTMLAttributes<HTMLAnchorElement> &
+}: Omit<LinkProps, "href"> & { href: LinkProps["href"] } & Omit<
+    React.AnchorHTMLAttributes<HTMLAnchorElement>,
+    "href"
+  > &
   VariantProps<typeof buttonVariants>) {
   return (
     <Link
