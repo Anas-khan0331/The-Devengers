@@ -17,8 +17,14 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
 
-  const next = () => setIndex((i) => (i + 1) % images.length);
-  const prev = () => setIndex((i) => (i - 1 + images.length) % images.length);
+  const next = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setIndex((i) => (i + 1) % images.length);
+  };
+  const prev = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setIndex((i) => (i - 1 + images.length) % images.length);
+  };
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -99,15 +105,19 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
             <>
               <button
                 onClick={prev}
-                className="absolute left-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-lg transition hover:bg-white"
+                onTouchStart={(e) => e.stopPropagation()}
+                className="absolute left-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-lg transition hover:bg-white active:scale-95 sm:left-4 sm:h-11 sm:w-11"
                 aria-label="Previous"
+                style={{ touchAction: "manipulation" }}
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={next}
-                className="absolute right-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-lg transition hover:bg-white"
+                onTouchStart={(e) => e.stopPropagation()}
+                className="absolute right-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-lg transition hover:bg-white active:scale-95 sm:right-4 sm:h-11 sm:w-11"
                 aria-label="Next"
+                style={{ touchAction: "manipulation" }}
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -121,7 +131,10 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
             {images.map((img, i) => (
               <button
                 key={img.src}
-                onClick={() => setIndex(i)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIndex(i);
+                }}
                 className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 transition ${
                   i === index
                     ? "ring-emerald-400"
