@@ -118,15 +118,17 @@ export function ProjectCard({ project }: { project: Project }) {
             >
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
-              title="GitHub"
-            >
-              <GithubIcon className="h-3.5 w-3.5" />
-            </a>
+            {project.showGithubUrl !== false && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+                title="GitHub"
+              >
+                <GithubIcon className="h-3.5 w-3.5" />
+              </a>
+            )}
           </div>
         </div>
       </div>

@@ -1,21 +1,22 @@
 "use client";
 
-import * as React from "react";
-import { ExternalLink, ArrowUp } from "lucide-react";
+import { GithubIcon } from "@/components/icons/GithubIcon";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ButtonLink } from "@/components/ui/button";
-import { GithubIcon } from "@/components/icons/GithubIcon";
+import { ArrowUp, ExternalLink } from "lucide-react";
+import * as React from "react";
 
 interface StickyProjectBarProps {
   liveUrl: string;
   githubUrl: string;
+  showGithubUrl?: boolean;
   title: string;
 }
 
 export function StickyProjectBar({
   liveUrl,
   githubUrl,
+  showGithubUrl,
   title,
 }: StickyProjectBarProps) {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -59,16 +60,20 @@ export function StickyProjectBar({
         <span className="hidden max-w-[180px] truncate px-2 text-sm font-medium text-ink-700 sm:block dark:text-ink-100">
           {title}
         </span>
-        <span className="h-5 w-px bg-ink-200 dark:bg-white/10" />
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-ink-700 transition hover:bg-ink-50 dark:text-ink-100 dark:hover:bg-white/10"
-        >
-          <GithubIcon className="h-4 w-4" />
-          <span className="hidden sm:inline">Code</span>
-        </a>
+        {showGithubUrl !== false && (
+          <>
+            <span className="h-5 w-px bg-ink-200 dark:bg-white/10" />
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-ink-700 transition hover:bg-ink-50 dark:text-ink-100 dark:hover:bg-white/10"
+            >
+              <GithubIcon className="h-4 w-4" />
+              <span className="hidden sm:inline">Code</span>
+            </a>
+          </>
+        )}
         <a
           href={liveUrl}
           target="_blank"

@@ -21,40 +21,40 @@ export function ProjectHero({ project }: { project: Project }) {
       tl.fromTo(
         "[data-pd-chip]",
         { opacity: 0, y: 16, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.6 }
+        { opacity: 1, y: 0, scale: 1, duration: 0.6 },
       )
         .fromTo(
           "[data-pd-meta]",
           { opacity: 0, y: 12 },
           { opacity: 1, y: 0, duration: 0.5, stagger: 0.05 },
-          "-=0.3"
+          "-=0.3",
         )
         .fromTo(
           "[data-pd-title]",
           { opacity: 0, y: 40 },
           { opacity: 1, y: 0, duration: 1 },
-          "-=0.3"
+          "-=0.3",
         )
         .fromTo(
           "[data-pd-desc]",
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.7 },
-          "-=0.5"
+          "-=0.5",
         )
         .fromTo(
           "[data-pd-cta]",
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 },
-          "-=0.3"
+          "-=0.3",
         )
         .fromTo(
           "[data-pd-image]",
           { opacity: 0, y: 50, scale: 0.96 },
           { opacity: 1, y: 0, scale: 1, duration: 1.1 },
-          "-=0.3"
+          "-=0.3",
         );
     },
-    { scope: ref }
+    { scope: ref },
   );
 
   const metaItems = [
@@ -97,7 +97,9 @@ export function ProjectHero({ project }: { project: Project }) {
                   className="inline-flex items-center gap-1.5"
                 >
                   <Icon className="h-3.5 w-3.5 text-emerald-500" />
-                  <span className="text-ink-400 dark:text-ink-400">{m.label}:</span>
+                  <span className="text-ink-400 dark:text-ink-400">
+                    {m.label}:
+                  </span>
                   <span className="font-medium text-ink-700 dark:text-ink-100">
                     {m.value}
                   </span>
@@ -133,15 +135,17 @@ export function ProjectHero({ project }: { project: Project }) {
             >
               <ExternalLink className="h-4 w-4" /> Visit live site
             </ButtonLink>
-            <ButtonLink
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="ghost"
-              size="lg"
-            >
-              <GithubIcon className="h-4 w-4" /> View source on GitHub
-            </ButtonLink>
+            {project.showGithubUrl !== false && (
+              <ButtonLink
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="ghost"
+                size="lg"
+              >
+                <GithubIcon className="h-4 w-4" /> View source on GitHub
+              </ButtonLink>
+            )}
           </div>
         </div>
 

@@ -314,7 +314,11 @@ export default async function ProjectPage({
       <section className="relative py-16">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <div className="rounded-3xl border border-ink-200/70 bg-white p-8 surface-transition dark:border-white/10 dark:bg-white/5 sm:p-10">
-            <div className="grid gap-8 md:grid-cols-2">
+            <div
+              className={`grid gap-8 ${
+                project.showGithubUrl !== false ? "md:grid-cols-2" : ""
+              }`}
+            >
               <a
                 href={project.liveUrl}
                 target="_blank"
@@ -339,26 +343,28 @@ export default async function ProjectPage({
                   </span>
                 </div>
               </a>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded-2xl border border-ink-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_20px_50px_-20px_rgba(16,185,129,0.35)] dark:border-white/10 dark:bg-white/5"
-              >
-                <div className="relative">
-                  <GithubIcon className="h-6 w-6 text-ink-800 dark:text-white" />
-                  <h3 className="mt-4 text-xl font-semibold text-ink-900 dark:text-white">
-                    View on GitHub
-                  </h3>
-                  <p className="mt-1.5 text-sm text-ink-500 dark:text-ink-300">
-                    Explore the source code and implementation details.
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                    Open repository
-                    <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </a>
+              {project.showGithubUrl !== false && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative overflow-hidden rounded-2xl border border-ink-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_20px_50px_-20px_rgba(16,185,129,0.35)] dark:border-white/10 dark:bg-white/5"
+                >
+                  <div className="relative">
+                    <GithubIcon className="h-6 w-6 text-ink-800 dark:text-white" />
+                    <h3 className="mt-4 text-xl font-semibold text-ink-900 dark:text-white">
+                      View on GitHub
+                    </h3>
+                    <p className="mt-1.5 text-sm text-ink-500 dark:text-ink-300">
+                      Explore the source code and implementation details.
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                      Open repository
+                      <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -393,6 +399,7 @@ export default async function ProjectPage({
       <StickyProjectBar
         liveUrl={project.liveUrl}
         githubUrl={project.githubUrl}
+        showGithubUrl={project.showGithubUrl}
         title={project.title}
       />
     </main>

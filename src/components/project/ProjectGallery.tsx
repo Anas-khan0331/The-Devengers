@@ -21,7 +21,7 @@ export function ProjectGallery({
 
   return (
     <>
-      <div className="grid w-full gap-3 sm:gap-4 md:grid-cols-6">
+      <div className="mx-auto grid w-full max-w-5xl gap-3 sm:gap-4 md:grid-cols-6">
         {/* Featured (large) */}
         <button
           onClick={() => setLightboxIndex(0)}
