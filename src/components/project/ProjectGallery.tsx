@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { ZoomIn } from "lucide-react";
 import { Lightbox } from "./Lightbox";
+import { MobileImageCarousel } from "./MobileImageCarousel";
 
 interface ProjectGalleryProps {
   thumbnail: string;
@@ -21,7 +22,20 @@ export function ProjectGallery({
 
   return (
     <>
-      <div className="mx-auto grid w-full max-w-5xl gap-3 sm:gap-4 md:grid-cols-6">
+      {/* Mobile: native swipeable carousel (more reliable touch behavior) */}
+      <div className="sm:hidden">
+        <MobileImageCarousel
+          images={all.map((src, i) => ({
+            src,
+            alt:
+              i === 0 ? `${title} — featured` : `${title} screenshot ${i + 1}`,
+          }))}
+          onImageClick={(i) => setLightboxIndex(i)}
+        />
+      </div>
+
+      {/* Desktop: grid with lightbox */}
+      <div className="mx-auto hidden w-full max-w-5xl gap-3 sm:grid sm:gap-4 md:grid-cols-6">
         {/* Featured (large) */}
         <button
           onClick={() => setLightboxIndex(0)}
