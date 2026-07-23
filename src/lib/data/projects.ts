@@ -66,6 +66,12 @@ export interface Project {
   results?: { label: string; value: string }[];
   /** Whether to show the GitHub URL */
   showGithubUrl?: boolean;
+  /** Client testimonial for this project */
+  testimonial?: {
+    quote: string;
+    name: string;
+    role: string;
+  };
 }
 
 export const categoryLabels: Record<ProjectCategory, string> = {
@@ -120,6 +126,12 @@ export const projects: Project[] = [
       "/projects/swapproo/gallery-2.png",
       "/projects/swapproo/gallery-3.png",
     ],
+    testimonial: {
+      quote:
+        "The Devengers team turned our trade-in flow into something customers actually enjoy using. Quotes are instant, checkout is smooth, and support tickets dropped noticeably after launch.",
+      name: "Founder",
+      role: "Swapproo",
+    },
   },
   {
     slug: "sell-back",
@@ -165,6 +177,12 @@ export const projects: Project[] = [
       "/projects/sell-back/gallery-2.png",
       "/projects/sell-back/gallery-3.png",
     ],
+    testimonial: {
+      quote:
+        "We needed a trade-in platform that felt as trustworthy as a bank and as fast as a marketplace. Devengers delivered both — the dashboard and tracking flow alone cut our support workload in half.",
+      name: "Operations Lead",
+      role: "MobileDirect",
+    },
   },
   {
     slug: "1fitout",
@@ -215,6 +233,12 @@ export const projects: Project[] = [
       "/projects/1fitout/gallery-9.png",
       "/projects/1fitout/gallery-10.png",
     ],
+    testimonial: {
+      quote:
+        "Our new site finally looks as premium as the fit-outs we deliver. The animations, the project galleries, the sub-brand pages — every client who visits it comments on how polished it feels.",
+      name: "Marketing Director",
+      role: "One Fitout",
+    },
   },
   {
     slug: "renovate-plus",
@@ -265,6 +289,12 @@ export const projects: Project[] = [
       "/projects/renovate-plus/gallery-5.png",
       "/projects/renovate-plus/gallery-6.png",
     ],
+    testimonial: {
+      quote:
+        "Leads started coming in within the first week of launch. The before/after slider and the cost guide popup alone have paid for the entire build several times over.",
+      name: "Grace Morales",
+      role: "Owner, Grace Remodeling & Construction",
+    },
   },
   {
     slug: "fixer-aligners",
@@ -301,6 +331,12 @@ export const projects: Project[] = [
       "/projects/fixer-aligners/gallery-4.png",
       "/projects/fixer-aligners/gallery-5.png",
     ],
+    testimonial: {
+      quote:
+        "Patients tell us the website made choosing us easy — the treatable cases section and FAQ answer exactly the questions people ask in consultation. Booking requests are up since launch.",
+      name: "Practice Manager",
+      role: "Fixer Aligners",
+    },
   },
   {
     slug: "epicurean",
@@ -351,6 +387,12 @@ export const projects: Project[] = [
       "/projects/epicurean/gallery-8.png",
       "/projects/epicurean/gallery-9.png",
     ],
+    testimonial: {
+      quote:
+        "Online reservations and private event inquiries used to be a phone-tag nightmare. Now guests book, order, and inquire about events directly through the site, and it looks as elegant as our dining room.",
+      name: "General Manager",
+      role: "Epicurean Restaurant Group",
+    },
   },
   {
     slug: "pack-point",
@@ -388,6 +430,12 @@ export const projects: Project[] = [
       "/projects/pack-point/gallery-4.png",
       "/projects/pack-point/gallery-5.png",
     ],
+    testimonial: {
+      quote:
+        "Wholesale buyers need speed and trust, and the new store gives them both — clear collections, fast checkout, and delivery promises we can actually keep. Repeat orders have grown steadily since launch.",
+      name: "Director",
+      role: "Pack Point (Rizz Traders Ltd)",
+    },
   },
   {
     slug: "mobile-direct",
@@ -430,6 +478,12 @@ export const projects: Project[] = [
       "/projects/mobile-direct/gallery-6.png",
       "/projects/mobile-direct/gallery-7.png",
     ],
+    testimonial: {
+      quote:
+        "The dual Buy Smart / Sell Fast model was hard to explain until we saw it built — now customers immediately understand whether they're buying or trading in. Our trade-in volume has grown significantly since the relaunch.",
+      name: "Store Manager",
+      role: "Mobile Direct (MF Traders Ltd)",
+    },
   },
   {
     slug: "future-migrate",
@@ -466,6 +520,12 @@ export const projects: Project[] = [
       "/projects/future-migrate/gallery-3.png",
       "/projects/future-migrate/gallery-4.png",
     ],
+    testimonial: {
+      quote:
+        "Explaining 8 visa pathways across 11 countries used to take a full consultation call. Now the site does the first pass for us, and consultation bookings have become far more qualified and ready to convert.",
+      name: "Managing Director",
+      role: "FutureMigrate",
+    },
   },
   {
     slug: "taqi-zaidi",
@@ -501,6 +561,12 @@ export const projects: Project[] = [
       "/projects/taqi-zaidi/gallery-2.png",
       "/projects/taqi-zaidi/gallery-3.png",
     ],
+    testimonial: {
+      quote:
+        "As a freelancer competing globally, credibility is everything. This portfolio makes my case studies and stats do the selling before a client even messages me — inquiries are more serious and better qualified now.",
+      name: "Taqi Zaidi",
+      role: "CAD/CAM/CAE Specialist",
+    },
   },
 ];
 

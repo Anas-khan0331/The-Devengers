@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
   TrendingUp,
   ExternalLink,
+  Quote,
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -279,8 +280,42 @@ export default async function ProjectPage({
           </div>
         </section>
       )}
-
-      {/* Results */}
+      {project.testimonial && (
+        <section className="relative py-16">
+          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+            <figure className="relative overflow-hidden rounded-3xl border border-ink-200/70 bg-white p-8 shadow-[0_30px_80px_-40px_rgba(16,185,129,0.3)] surface-transition sm:p-12 dark:border-white/10 dark:bg-white/5 dark:shadow-[0_30px_80px_-40px_rgba(16,185,129,0.2)]">
+              <div
+                aria-hidden
+                className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 opacity-30 blur-2xl"
+              />
+              <Quote className="absolute right-8 top-8 h-12 w-12 text-ink-100 dark:text-white/10" />
+              <div className="relative">
+                <blockquote className="text-xl font-medium leading-relaxed text-ink-800 sm:text-2xl dark:text-white">
+                  &quot;{project.testimonial.quote}&quot;
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-sm font-semibold text-white shadow-md ring-4 ring-white dark:ring-ink-900">
+                    {project.testimonial.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .slice(0, 2)
+                      .join("")
+                      .toUpperCase()}
+                  </span>
+                  <div>
+                    <div className="text-sm font-semibold text-ink-800 dark:text-white">
+                      {project.testimonial.name}
+                    </div>
+                    <div className="text-sm text-ink-500 dark:text-ink-300">
+                      {project.testimonial.role}
+                    </div>
+                  </div>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </section>
+      )}
       {project.results && project.results.length > 0 && (
         <section id="results" className="relative scroll-mt-24 py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">

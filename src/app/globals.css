@@ -205,6 +205,13 @@
 .marquee-track {
   animation: marquee 40s linear infinite;
 }
+.marquee-track-slow {
+  animation: marquee 55s linear infinite;
+}
+.marquee-pause-hover:hover .marquee-track,
+.marquee-pause-hover:hover .marquee-track-slow {
+  animation-play-state: paused;
+}
 
 /* ---------- Glass ---------- */
 .glass {
@@ -351,7 +358,8 @@
 @media (prefers-reduced-motion: reduce) {
   .blob,
   .aurora,
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-slow {
     animation: none !important;
   }
   .shine-on-hover::after {

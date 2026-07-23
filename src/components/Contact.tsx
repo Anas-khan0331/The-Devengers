@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import emailjs from "@emailjs/browser";
 
 const projectTypes = [
   "Marketing website",
@@ -24,11 +25,9 @@ const projectTypes = [
 ];
 
 const budgetRanges = [
-  "Under $15k",
-  "$15k – $30k",
-  "$30k – $60k",
-  "$60k – $100k",
-  "$100k+",
+  "$200 – $500",
+  "$500 – $1500",
+  "$1500 – $3000",
   "Not sure yet",
 ];
 
@@ -83,9 +82,9 @@ const inputBase =
 export function Contact() {
   const [form, setForm] = React.useState<FormState>(initialState);
   const [errors, setErrors] = React.useState<Partial<FormState>>({});
-  const [status, setStatus] = React.useState<"idle" | "submitting" | "success">(
-    "idle",
-  );
+  const [status, setStatus] = React.useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -108,9 +107,26 @@ export function Contact() {
     e.preventDefault();
     if (!validate()) return;
     setStatus("submitting");
-    // Simulated submission — in production, POST to an API route.
-    await new Promise((r) => setTimeout(r, 1200));
-    setStatus("success");
+    try {
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        {
+          name: form.name,
+          email: form.email,
+          company: form.company || "—",
+          project_type: form.projectType || "—",
+          budget: form.budget || "—",
+          message: form.message,
+          time: new Date().toLocaleString(),
+        },
+        { publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY! },
+      );
+      setStatus("success");
+    } catch (err) {
+      console.error("Failed to send message:", err);
+      setStatus("error");
+    }
   };
 
   const reset = () => {
@@ -126,7 +142,7 @@ export function Contact() {
           <div data-reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-medium text-amber-700 dark:border-amber-500/30 dark:bg-white/5 dark:text-amber-300">
               <MessageSquare className="h-3 w-3" />
-              Let's talk
+              Let&apos;s talk
             </span>
           </div>
           <h2
@@ -139,8 +155,8 @@ export function Contact() {
             data-reveal
             className="mx-auto mt-4 max-w-xl text-lg text-ink-500 dark:text-ink-300"
           >
-            Tell us about your project and we'll get back within one business
-            day with next steps.
+            Tell us about your project and we&apos;ll get back within one
+            business day with next steps.
           </p>
         </Reveal>
 
@@ -190,10 +206,10 @@ export function Contact() {
                         Email
                       </div>
                       <a
-                        href="mailto:hello@devengers.com"
+                        href="mailto:anasmehboobkhan1122@gmail.com"
                         className="text-sm font-medium text-white hover:text-emerald-300"
                       >
-                        hello@devengers.com
+                        anasmehboobkhan1122@gmail.com
                       </a>
                     </div>
                   </li>
@@ -206,10 +222,10 @@ export function Contact() {
                         Phone
                       </div>
                       <a
-                        href="tel:+15550123456"
+                        href="tel:+923237900263"
                         className="text-sm font-medium text-white hover:text-emerald-300"
                       >
-                        +1 (555) 012-3456
+                        +92 323 7900263
                       </a>
                     </div>
                   </li>
@@ -222,7 +238,7 @@ export function Contact() {
                         Studio
                       </div>
                       <div className="text-sm font-medium text-white">
-                        Remote-first · Lisbon · New York
+                        Pakistan
                       </div>
                     </div>
                   </li>
@@ -250,7 +266,35 @@ export function Contact() {
               data-reveal
               className="relative overflow-hidden rounded-3xl border border-ink-200/70 bg-white p-8 shadow-sm surface-transition dark:border-white/10 dark:bg-white/5 sm:p-10"
             >
-              {status === "success" ? (
+              {status === "error" ? (
+                <div className="flex min-h-[480px] flex-col items-center justify-center text-center">
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-rose-100 dark:bg-rose-500/15">
+                    <MessageSquare className="h-7 w-7 text-rose-600 dark:text-rose-400" />
+                  </span>
+                  <h3 className="mt-6 text-2xl font-semibold text-ink-900 dark:text-white">
+                    Something went wrong
+                  </h3>
+                  <p className="mt-3 max-w-md text-ink-500 dark:text-ink-300">
+                    We couldn&apos;t send your message. Please try again, or
+                    email us directly at{" "}
+                    <a
+                      href="mailto:anasmehboobkhan1122@gmail.com"
+                      className="font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+                    >
+                      anasmehboobkhan1122@gmail.com
+                    </a>
+                    .
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus("idle")}
+                    className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-5 py-2.5 text-sm font-medium text-ink-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-white/10 dark:bg-white/5 dark:text-ink-200"
+                  >
+                    Try again
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+              ) : status === "success" ? (
                 <div className="flex min-h-[480px] flex-col items-center justify-center text-center">
                   <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 shadow-[0_20px_40px_-15px_rgba(16,185,129,0.6)]">
                     <Check className="h-7 w-7 text-white" strokeWidth={3} />
@@ -259,8 +303,8 @@ export function Contact() {
                     Message received!
                   </h3>
                   <p className="mt-3 max-w-md text-ink-500 dark:text-ink-300">
-                    Thanks {form.name.split(" ")[0] || "there"} — we've got your
-                    message and will reply to{" "}
+                    Thanks {form.name.split(" ")[0] || "there"} — we&apos;ve got
+                    your message and will reply to{" "}
                     <span className="font-medium text-ink-800 dark:text-white">
                       {form.email}
                     </span>{" "}
@@ -355,8 +399,8 @@ export function Contact() {
 
                   <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
                     <p className="text-xs text-ink-400">
-                      By submitting you agree to our privacy policy. We'll never
-                      share your info.
+                      By submitting you agree to our privacy policy. We&apos;ll
+                      never share your info.
                     </p>
                     <button
                       type="submit"

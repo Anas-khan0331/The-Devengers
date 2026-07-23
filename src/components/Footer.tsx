@@ -108,8 +108,8 @@ export function Footer() {
               Contact
             </h3>
             <ul className="mt-3 space-y-1.5 text-sm text-ink-500 dark:text-ink-300">
-              <li>hello@devengers.com</li>
-              <li>+1 (555) 012-3456</li>
+              <li>anasmehboobkhan1122@gmail.com</li>
+              <li>+92 323 7900263</li>
             </ul>
           </div>
         </div>
