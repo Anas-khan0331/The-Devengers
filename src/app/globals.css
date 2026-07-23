@@ -164,9 +164,11 @@
 .blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(48px);
+  filter: blur(32px);
   opacity: 0.55;
   will-change: transform;
+  transform: translateZ(0);
+  contain: layout paint;
 }
 .blob-a {
   animation: float-a 18s ease-in-out infinite;
@@ -180,9 +182,12 @@
 .aurora {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(60px);
+  filter: blur(40px);
   opacity: 0.5;
   animation: aurora 22s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  contain: layout paint;
 }
 .dark .aurora {
   opacity: 0.35;

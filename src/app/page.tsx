@@ -16,7 +16,7 @@ export default function HomePage() {
       <Hero />
       <Services />
       <TechStack />
-      <Projects />
+      <Projects limit={6} />
       <Testimonials />
       <FAQ />
       <Contact />

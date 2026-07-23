@@ -51,16 +51,25 @@ export function CustomCursor() {
     let gy = my;
     let hovering = false;
     let rafId = 0;
+    let ticking = false;
 
     dot.style.transform = `translate(-50%, -50%) translate(${mx}px, ${my}px)`;
     ring.style.transform = `translate(-50%, -50%) translate(${mx}px, ${my}px)`;
     glow.style.transform = `translate(-50%, -50%) translate(${mx}px, ${my}px)`;
+
+    const startTick = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
 
     const onMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
       // Update dot immediately (no lag)
       dot.style.transform = `translate(-50%, -50%) translate(${mx}px, ${my}px)`;
+      startTick();
 
       const target = e.target as HTMLElement;
       const interactive = target?.closest?.(INTERACTIVE);
@@ -91,16 +100,26 @@ export function CustomCursor() {
 
     // Lerp ring and glow in rAF for smooth trailing (no GSAP per-frame)
     const tick = () => {
-      rx += (mx - rx) * 0.35;
-      ry += (my - ry) * 0.35;
-      gx += (mx - gx) * 0.2;
-      gy += (my - gy) * 0.2;
+      rx += (mx - rx) * 0.55;
+      ry += (my - ry) * 0.55;
+      gx += (mx - gx) * 0.35;
+      gy += (my - gy) * 0.35;
       const rs = hovering ? 1.7 : 1;
       ring.style.transform = `translate(-50%, -50%) translate(${rx}px, ${ry}px) scale(${rs})`;
       glow.style.transform = `translate(-50%, -50%) translate(${gx}px, ${gy}px)`;
+
+      // Stop the loop once settled so idle scroll doesn't compete for frame time
+      const settled =
+        Math.abs(mx - rx) < 0.1 &&
+        Math.abs(my - ry) < 0.1 &&
+        Math.abs(mx - gx) < 0.1 &&
+        Math.abs(my - gy) < 0.1;
+      if (settled) {
+        ticking = false;
+        return;
+      }
       rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
 
     const onBlur = () => {
       dot.style.opacity = "0";
@@ -133,15 +152,19 @@ export function CustomCursor() {
   const dotBg = "radial-gradient(circle, #fbbf24 0%, #10b981 70%)";
   const ringColor = "rgba(16,185,129,0.95)";
   const ringShadow = isDark
-    ? "0 0 24px rgba(16,185,129,0.55), 0 0 48px rgba(45,212,191,0.25)"
-    : "0 0 18px rgba(16,185,129,0.4)";
+    ? "0 0 12px rgba(16,185,129,0.55)"
+    : "0 0 10px rgba(16,185,129,0.4)";
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[300] hidden md:block">
       <div
         ref={glowRef}
         className="absolute top-0 left-0 h-24 w-24 rounded-full opacity-50"
-        style={{ background: glowBg, filter: "blur(8px)" }}
+        style={{
+          background: glowBg,
+          filter: "blur(8px)",
+          willChange: "transform",
+        }}
       />
       <div
         ref={ringRef}
@@ -149,12 +172,17 @@ export function CustomCursor() {
         style={{
           border: `1.5px solid ${ringColor}`,
           boxShadow: ringShadow,
+          willChange: "transform",
         }}
       />
       <div
         ref={dotRef}
         className="absolute top-0 left-0 h-1.5 w-1.5 rounded-full"
-        style={{ background: dotBg, boxShadow: "0 0 8px rgba(251,191,36,0.8)" }}
+        style={{
+          background: dotBg,
+          boxShadow: "0 0 8px rgba(251,191,36,0.8)",
+          willChange: "transform",
+        }}
       />
     </div>
   );

@@ -4,6 +4,8 @@ import * as React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Reveal } from "@/components/Reveal";
 import { ProjectCard } from "@/components/ProjectCard";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { projects, type ProjectCategory } from "@/lib/data/projects";
 
 const tabs: { value: ProjectCategory | "all"; label: string }[] = [
@@ -16,10 +18,12 @@ const tabs: { value: ProjectCategory | "all"; label: string }[] = [
   { value: "shopify", label: "Shopify" },
 ];
 
-export function Projects() {
+export function Projects({ limit }: { limit?: number } = {}) {
   const [tab, setTab] = React.useState<ProjectCategory | "all">("all");
-  const filtered =
+  const isLimited = typeof limit === "number";
+  const allFiltered =
     tab === "all" ? projects : projects.filter((p) => p.category === tab);
+  const filtered = isLimited ? allFiltered.slice(0, limit!) : allFiltered;
 
   return (
     <section id="projects" className="relative overflow-hidden py-24 sm:py-32">
@@ -99,11 +103,13 @@ export function Projects() {
                 {(t.value === "all"
                   ? projects
                   : projects.filter((p) => p.category === t.value)
-                ).map((p) => (
-                  <div key={p.slug} data-reveal>
-                    <ProjectCard project={p} />
-                  </div>
-                ))}
+                )
+                  .slice(0, isLimited ? limit : undefined)
+                  .map((p) => (
+                    <div key={p.slug} data-reveal>
+                      <ProjectCard project={p} />
+                    </div>
+                  ))}
               </Reveal>
               {filtered.length === 0 && (
                 <p className="py-16 text-center text-ink-400">
@@ -113,6 +119,18 @@ export function Projects() {
             </TabsContent>
           ))}
         </Tabs>
+
+        {isLimited && (
+          <div className="mt-12 flex justify-center" data-reveal>
+            <Link
+              href="/all-projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-emerald-500/25 transition-all hover:from-emerald-600 hover:to-teal-700 hover:shadow-xl hover:shadow-emerald-500/40 dark:from-emerald-500 dark:to-teal-600 dark:hover:from-emerald-400 dark:hover:to-teal-500"
+            >
+              Show More Projects
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

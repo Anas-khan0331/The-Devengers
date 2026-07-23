@@ -4,6 +4,7 @@ import {
   ShoppingBag,
   Server,
   Palette,
+  Globe,
   ArrowUpRight,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -36,6 +37,13 @@ const services = [
     desc: "Dashboards, SaaS tools and internal platforms on MongoDB, Express, React & Node.",
     gradient: "from-emerald-400 to-lime-500",
     bg: "bg-lime-50 dark:bg-lime-500/10",
+  },
+  {
+    icon: Globe,
+    title: "WordPress Development",
+    desc: "Custom WordPress and Elementor builds — CMS-driven sites that are easy to manage and scale.",
+    gradient: "from-blue-500 to-indigo-500",
+    bg: "bg-blue-50 dark:bg-blue-500/10",
   },
   {
     icon: Palette,

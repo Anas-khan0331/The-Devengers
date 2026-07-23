@@ -114,7 +114,7 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-500 surface-transition",
         scrolled
-          ? "border-b border-ink-200/60 bg-cream-50/90 shadow-[0_4px_40px_-20px_rgba(16,185,129,0.2)] backdrop-blur-md dark:border-white/10 dark:bg-ink-900/90 dark:shadow-[0_4px_40px_-20px_rgba(16,185,129,0.3)]"
+          ? "border-b border-ink-200/60 bg-cream-50 shadow-[0_4px_40px_-20px_rgba(16,185,129,0.2)] dark:border-white/10 dark:bg-ink-900 dark:shadow-[0_4px_40px_-20px_rgba(16,185,129,0.3)]"
           : "border-b border-transparent bg-transparent",
       )}
     >
