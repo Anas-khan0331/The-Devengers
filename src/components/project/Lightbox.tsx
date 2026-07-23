@@ -16,14 +16,43 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
   const [index, setIndex] = React.useState(initialIndex);
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
+  const touchStart = React.useRef<{ x: number; y: number } | null>(null);
+  const didSwipe = React.useRef(false);
 
-  const next = (e?: React.MouseEvent) => {
+  const next = (e?: React.MouseEvent | React.TouchEvent) => {
     e?.stopPropagation();
     setIndex((i) => (i + 1) % images.length);
   };
-  const prev = (e?: React.MouseEvent) => {
+  const prev = (e?: React.MouseEvent | React.TouchEvent) => {
     e?.stopPropagation();
     setIndex((i) => (i - 1 + images.length) % images.length);
+  };
+
+  const onImageTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+    didSwipe.current = false;
+  };
+  const onImageTouchMove = (e: React.TouchEvent) => {
+    if (!touchStart.current) return;
+    const t = e.touches[0];
+    const dx = t.clientX - touchStart.current.x;
+    const dy = t.clientY - touchStart.current.y;
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+      didSwipe.current = true;
+    }
+  };
+  const onImageTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStart.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStart.current.x;
+    const dy = t.clientY - touchStart.current.y;
+    touchStart.current = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      e.stopPropagation();
+      if (dx < 0) next();
+      else prev();
+    }
   };
 
   React.useEffect(() => {
@@ -90,7 +119,12 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
         </div>
 
         {/* Image area */}
-        <div className="relative w-full flex-1 min-h-0 overflow-hidden rounded-xl sm:rounded-2xl bg-ink-800 ring-1 ring-white/10">
+        <div
+          className="relative w-full flex-1 min-h-0 overflow-hidden rounded-xl sm:rounded-2xl bg-ink-800 ring-1 ring-white/10 touch-pan-y"
+          onTouchStart={onImageTouchStart}
+          onTouchMove={onImageTouchMove}
+          onTouchEnd={onImageTouchEnd}
+        >
           <Image
             src={current.src}
             alt={current.alt}
@@ -106,6 +140,7 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
               <button
                 onClick={prev}
                 onTouchStart={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
                 className="absolute left-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-lg transition hover:bg-white active:scale-95 sm:left-4 sm:h-11 sm:w-11"
                 aria-label="Previous"
                 style={{ touchAction: "manipulation" }}
@@ -115,6 +150,7 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
               <button
                 onClick={next}
                 onTouchStart={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
                 className="absolute right-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-lg transition hover:bg-white active:scale-95 sm:right-4 sm:h-11 sm:w-11"
                 aria-label="Next"
                 style={{ touchAction: "manipulation" }}
