@@ -3,45 +3,70 @@
 import * as React from "react";
 import { Quote, Star } from "lucide-react";
 import { RevealSingle } from "@/components/Reveal";
+import { projects } from "@/lib/data/projects";
 
-const testimonials = [
-  {
-    quote:
-      "Devengers shipped our Hydrogen storefront in six weeks and our mobile conversion tripled. The team felt senior from day one.",
-    name: "Maya Okafor",
-    role: "Head of Digital, Nova Apparel",
-    initials: "MO",
-    tint: "from-emerald-500 to-teal-500",
-  },
-  {
-    quote:
-      "We replaced three legacy tools with Atlas. MTTR dropped from 47 minutes to 9. The dashboard is a pleasure to use.",
-    name: "Daniel Reeves",
-    role: "VP Engineering, Atlas Ops",
-    initials: "DR",
-    tint: "from-teal-400 to-emerald-500",
-  },
-  {
-    quote:
-      "12,000 indexed pages in 90 days and a 340% organic traffic bump. They think in systems, not just tickets.",
-    name: "Priya Shah",
-    role: "Growth Lead, Lumina Travel",
-    initials: "PS",
-    tint: "from-amber-400 to-emerald-500",
-  },
+const tints = [
+  "from-emerald-500 to-teal-500",
+  "from-teal-400 to-emerald-500",
+  "from-amber-400 to-emerald-500",
+  "from-emerald-400 to-lime-500",
+  "from-teal-500 to-cyan-500",
 ];
 
-export function Testimonials() {
-  const [idx, setIdx] = React.useState(0);
-  React.useEffect(() => {
-    const id = setInterval(
-      () => setIdx((i) => (i + 1) % testimonials.length),
-      5500,
-    );
-    return () => clearInterval(id);
-  }, []);
+const testimonials = projects
+  .filter((p) => p.testimonial)
+  .map((p, i) => ({
+    quote: p.testimonial!.quote,
+    name: p.testimonial!.name,
+    role: p.testimonial!.role,
+    initials: p
+      .testimonial!.name.split(" ")
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase(),
+    tint: tints[i % tints.length],
+  }));
 
-  const t = testimonials[idx];
+function TestimonialCard({ t }: { t: (typeof testimonials)[number] }) {
+  return (
+    <figure className="relative flex w-[300px] shrink-0 flex-col overflow-hidden rounded-3xl border border-ink-200/70 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(16,185,129,0.3)] surface-transition sm:w-[340px] sm:p-7 dark:border-white/10 dark:bg-white/5 dark:shadow-[0_30px_80px_-40px_rgba(16,185,129,0.2)]">
+      <div
+        aria-hidden
+        className={`absolute -right-14 -top-14 h-40 w-40 rounded-full bg-gradient-to-br ${t.tint} opacity-25 blur-2xl`}
+      />
+      <Quote className="absolute right-5 top-5 h-8 w-8 text-ink-100 dark:text-white/10" />
+      <div className="relative flex-1">
+        <div className="flex gap-0.5 text-amber-400">
+          {Array.from({ length: 5 }).map((_, si) => (
+            <Star key={si} className="h-3.5 w-3.5 fill-current" />
+          ))}
+        </div>
+        <blockquote className="mt-4 text-sm font-medium leading-relaxed text-ink-800 sm:text-base dark:text-white">
+          "{t.quote}"
+        </blockquote>
+        <figcaption className="mt-6 flex items-center gap-3">
+          <span
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${t.tint} text-xs font-semibold text-white shadow-md ring-4 ring-white dark:ring-ink-900`}
+          >
+            {t.initials}
+          </span>
+          <div>
+            <div className="text-sm font-semibold text-ink-800 dark:text-white">
+              {t.name}
+            </div>
+            <div className="text-xs text-ink-500 dark:text-ink-300">
+              {t.role}
+            </div>
+          </div>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
+export function Testimonials() {
+  const track = [...testimonials, ...testimonials];
 
   return (
     <section
@@ -67,53 +92,15 @@ export function Testimonials() {
             <span className="grad-text italic">ambitious teams.</span>
           </h2>
         </RevealSingle>
+      </div>
 
-        <div className="relative mx-auto mt-14 max-w-3xl">
-          <figure className="relative overflow-hidden rounded-3xl border border-ink-200/70 bg-white p-8 shadow-[0_30px_80px_-40px_rgba(16,185,129,0.3)] surface-transition sm:p-12 dark:border-white/10 dark:bg-white/5 dark:shadow-[0_30px_80px_-40px_rgba(16,185,129,0.2)]">
-            <div
-              aria-hidden
-              className={`absolute -right-20 -top-20 h-60 w-60 rounded-full bg-gradient-to-br ${t.tint} opacity-30 blur-2xl transition-all duration-700`}
-            />
-            <Quote className="absolute right-8 top-8 h-12 w-12 text-ink-100 dark:text-white/10" />
-            <div className="relative">
-              <div className="flex gap-0.5 text-amber-400">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <blockquote className="mt-6 text-xl font-medium leading-relaxed text-ink-800 sm:text-2xl dark:text-white">
-                "{t.quote}"
-              </blockquote>
-              <figcaption className="mt-8 flex items-center gap-4">
-                <span
-                  className={`inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br ${t.tint} text-sm font-semibold text-white shadow-md ring-4 ring-white dark:ring-ink-900`}
-                >
-                  {t.initials}
-                </span>
-                <div>
-                  <div className="text-sm font-semibold text-ink-800 dark:text-white">
-                    {t.name}
-                  </div>
-                  <div className="text-sm text-ink-500 dark:text-ink-300">
-                    {t.role}
-                  </div>
-                </div>
-              </figcaption>
-            </div>
-          </figure>
-
-          <div className="mt-6 flex items-center justify-center gap-2">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setIdx(i)}
-                aria-label={`Testimonial ${i + 1}`}
-                className={`h-2 rounded-full transition-all duration-500 ${
-                  i === idx
-                    ? "w-10 bg-gradient-to-r from-emerald-500 to-teal-500"
-                    : "bg-ink-300 hover:bg-ink-400 dark:bg-white/15 dark:hover:bg-white/30"
-                } ${i === idx ? "" : "w-2"}`}
-              />
+      <div className="marquee-pause-hover relative mt-14">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-cream-50 to-transparent sm:w-32 dark:from-[#07090c]" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-cream-50 to-transparent sm:w-32 dark:from-[#07090c]" />
+        <div className="no-scrollbar overflow-hidden">
+          <div className="marquee-track-slow flex w-max gap-5 px-5">
+            {track.map((t, i) => (
+              <TestimonialCard key={i} t={t} />
             ))}
           </div>
         </div>
