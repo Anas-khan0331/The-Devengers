@@ -12,6 +12,8 @@ const tabs: { value: ProjectCategory | "all"; label: string }[] = [
   { value: "ecommerce", label: "E-commerce" },
   { value: "seo", label: "SEO" },
   { value: "mern", label: "MERN Stack" },
+  { value: "wordpress", label: "WordPress" },
+  { value: "shopify", label: "Shopify" },
 ];
 
 export function Projects() {

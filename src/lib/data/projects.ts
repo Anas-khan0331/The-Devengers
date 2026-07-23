@@ -21,7 +21,13 @@
  * ============================================================
  */
 
-export type ProjectCategory = "web" | "ecommerce" | "seo" | "mern";
+export type ProjectCategory =
+  | "web"
+  | "ecommerce"
+  | "seo"
+  | "mern"
+  | "wordpress"
+  | "shopify";
 
 export interface Project {
   /** URL-friendly unique ID, e.g. "nova-commerce" */
@@ -67,6 +73,8 @@ export const categoryLabels: Record<ProjectCategory, string> = {
   ecommerce: "E-commerce",
   seo: "SEO",
   mern: "MERN Stack",
+  wordpress: "WordPress",
+  shopify: "Shopify",
 };
 
 export const projects: Project[] = [
@@ -209,100 +217,197 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "helix-studio",
-    title: "Helix Studio",
-    category: "web",
-    categoryLabel: "Marketing Site",
-    thumbnail: "/projects/helix-studio/thumbnail.jpg",
+    slug: "fixer-aligners",
+    title: "Fixer Aligners",
+    category: "wordpress",
+    categoryLabel: "Dentist Site",
+    thumbnail: "/projects/fixer-aligners/fix-thumbnail.png",
     shortDescription:
-      "Award-winning marketing site for an indie design studio with WebGL hero.",
-    liveUrl: "https://example.com/helix",
-    githubUrl: "https://github.com/devengers/helix-studio",
-    stackIcon: "nextjs",
-    year: "2025",
-    client: "Helix Studio",
-    overview:
-      "A bold, editorial marketing site with a WebGL hero, smooth page transitions, and a custom CMS built on Sanity. We shipped from Figma to prod in 5 weeks.",
-    problem:
-      "The studio's Squarespace site felt generic and couldn't reflect their craft. Lead quality was low and brand perception suffered in pitches.",
-    features: [
-      "WebGL fluid hero with mouse-reactive shaders",
-      "Sanity CMS with live preview",
-      "Framer Motion page transitions",
-      "Case-study templates with auto-generated OG images",
-      "i18n for EN / JA / DE",
-    ],
-    techStack: ["Next.js", "Three.js", "Sanity", "Tailwind CSS", "Vercel"],
-    gallery: [
-      "/projects/helix-studio/gallery-1.jpg",
-      "/projects/helix-studio/gallery-2.jpg",
-    ],
-    results: [
-      { label: "Avg. session", value: "0:42 → 3:18" },
-      { label: "Qualified leads", value: "+220%" },
-      { label: "Awwwards SOTD", value: "Yes" },
-    ],
-  },
-  {
-    slug: "forge-cms",
-    title: "Forge CMS",
-    category: "mern",
-    categoryLabel: "MERN Stack",
-    thumbnail: "/projects/forge-cms/thumbnail.jpg",
-    shortDescription:
-      "Headless CMS for a newsroom of 60 editors with real-time collaboration.",
-    liveUrl: "https://example.com/forge",
-    githubUrl: "https://github.com/devengers/forge-cms",
-    stackIcon: "react",
-    year: "2024",
-    client: "Forge Media",
-    overview:
-      "A custom headless CMS with real-time co-editing, granular permissions, and a multi-tenant newsroom experience. Replaced a decade-old WordPress setup.",
-    problem:
-      "60+ editors were bottlenecked by a slow WP install with no real-time collaboration and a clunky editorial workflow.",
-    features: [
-      "Yjs-powered real-time co-editing",
-      "Role + desk-based permissions",
-      "AI fact-check sidebar with source links",
-      "Scheduled publish with timezone awareness",
-      "GraphQL API for web + mobile",
-    ],
-    techStack: ["MongoDB", "Express", "React", "Node.js", "Yjs", "GraphQL"],
-    results: [
-      { label: "Time-to-publish", value: "-62%" },
-      { label: "Editor NPS", value: "+47" },
-      { label: "Uptime", value: "99.99%" },
-    ],
-  },
-  {
-    slug: "bloom-wordpress",
-    title: "Bloom Magazine",
-    category: "web",
-    categoryLabel: "WordPress",
-    thumbnail: "/projects/bloom-wordpress/thumbnail.jpg",
-    shortDescription:
-      "Headless WordPress magazine with 3M monthly readers and blazing performance.",
-    liveUrl: "https://example.com/bloom",
-    githubUrl: "https://github.com/devengers/bloom-mag",
+      "A clean, trust-driven marketing site for a clear-aligner orthodontic brand.",
+    liveUrl: "https://fixeraligners.com/",
+    githubUrl: "",
+    showGithubUrl: false,
     stackIcon: "wordpress",
-    year: "2024",
-    client: "Bloom Media",
+    year: "2025",
+    client: "Fixer Aligners",
     overview:
-      "A headless WordPress setup with a Next.js front-end, delivering magazine-grade reading performance at massive scale.",
+      "Fixer Aligners is a marketing website for a clear-aligner orthodontic brand backed by nearly 12 years of orthodontic knowledge. The site walks visitors through why clear aligners beat traditional braces, showcases treatable cases (overbite, underbite, crossbite, and more), explains the 3-step treatment process, and builds trust through an About page highlighting 25+ years of combined medical experience and an FAQ section addressing common patient questions.",
     problem:
-      "The monolithic WP theme was slow, ad-blocker prone, and impossible to iterate on without breaking production.",
+      "Prospective patients considering clear aligners need clarity and reassurance before booking a consultation — they want to understand if aligners suit their specific case, how the treatment process works, and why they should trust the provider over traditional orthodontists or competitors.",
     features: [
-      "Headless WP with WPGraphQL",
-      "ISR with 60s revalidation",
-      "Lazy-loaded ad slots with fallbacks",
-      "Reading progress + related article engine",
-      "Newsletter signup with ConvertKit",
+      "Hero section explaining why Fixer Aligners are removable, comfortable, and predictable versus braces",
+      "Treatable Cases grid — visual cards for Overbite, Underbite, Crossbite, and other conditions with Read More links",
+      "3-Step Treatment Process — Consulting, Aligners, Results, each with supporting imagery and description",
+      "About page — brand story, mission statement, and a 25 Years of Experience in Medical Services stat callout",
+      "FAQ accordion — Have a Question? Find Your Answer Here, covering treatment process, duration, and cost",
+      "Sticky navigation with working hours, email, phone, and social links in the top bar",
+      "Prominent Request Info CTA and Contact Us buttons throughout the site",
     ],
-    techStack: ["WordPress", "Next.js", "WPGraphQL", "Tailwind CSS", "Vercel"],
-    results: [
-      { label: "LCP", value: "5.8s → 1.3s" },
-      { label: "Ad revenue", value: "+74%" },
-      { label: "Subscribers", value: "+210%" },
+    techStack: ["WordPress", "Elementor", "CSS", "JavaScript"],
+    gallery: [
+      "/projects/fixer-aligners/gallery-1.png",
+      "/projects/fixer-aligners/gallery-2.png",
+      "/projects/fixer-aligners/gallery-3.png",
+      "/projects/fixer-aligners/gallery-4.png",
+      "/projects/fixer-aligners/gallery-5.png",
+    ],
+  },
+  {
+    slug: "epicurean",
+    title: "Epicurean",
+    category: "web",
+    categoryLabel: "Fine Dining Restaurant",
+    thumbnail: "/projects/epicurean/epic-thumbnail.png",
+    shortDescription:
+      "A premium, animated multi-page restaurant website with online ordering, reservations, event bookings, and gallery.",
+    liveUrl: "https://epicurean-ruddy.vercel.app/",
+    githubUrl: "",
+    showGithubUrl: false,
+    stackIcon: "nextjs",
+    year: "2026",
+    client: "Epicurean Restaurant Group",
+    overview:
+      "Epicurean is a React-based multi-page web application for a high-end fine dining restaurant that showcases its culinary offerings through an elegant, animated website with online ordering, table reservations, event bookings, gallery, and contact system — all backed by an Express email server. The site features a visual home page with hero, menu showcase, testimonials, and pricing tiers, a full searchable menu with 22 items and dietary tags, a complete reservation system, two-step checkout for online orders, private event inquiries, a filterable gallery with lightbox, and an about page with chef team profiles.",
+    problem:
+      "Fine dining restaurants need a premium digital presence that goes beyond a simple landing page. They need to showcase their menu, accept reservations, handle online orders with a cart, manage private event inquiries, display a visual gallery, and communicate with customers via email — all while maintaining an elegant, animated user experience that matches the quality of their brand.",
+    features: [
+      "Visual Home Page — full-screen hero, rating badge, animated CTAs, features grid, menu showcase with category filtering, experience stats, testimonials, pricing tiers, FAQ accordion, and CTA banner",
+      "Full Menu Page — searchable, category-filtered grid with 22 items across 5 categories, dietary tags (vegetarian, vegan, gluten-free, spicy), signature dish badges, and add-to-cart",
+      "Reservation System — booking form with guest count, date picker, 15 time slots, 5 seating preferences, 7 occasion options, and special requests with animated success state",
+      "Online Ordering — two-step checkout (cart → checkout) with quantity controls, subtotal/tax/delivery fee calculations, delivery/pickup toggle, address form, payment method, and confirmation email",
+      "Private Events — 4 event types, 3 pricing packages (Intimate Gathering, Grand Celebration, Exclusive Buyout), and inquiry form with event details and budget range",
+      "Gallery — filterable image grid (5 categories: Dishes, Interior, Kitchen, Drinks) with Framer Motion layout animations and full-screen lightbox with prev/next navigation",
+      "About Page — restaurant story, philosophy, stats (years, Michelin stars, guests served), 4 values grid, and 3 chef team profiles",
+      "Contact Page — contact info cards, form with 6 subject categorizations, and embedded OpenStreetMap",
+      "Email Backend — Express server with Nodemailer sending dual emails (customer confirmation + restaurant notification) for all 5 form types",
+    ],
+    techStack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "React Router",
+      "TailwindCSS",
+      "Framer Motion",
+      "Express",
+      "Nodemailer",
+    ],
+    gallery: [
+      "/projects/epicurean/gallery-1.png",
+      "/projects/epicurean/gallery-2.png",
+      "/projects/epicurean/gallery-3.png",
+      "/projects/epicurean/gallery-4.png",
+      "/projects/epicurean/gallery-5.png",
+      "/projects/epicurean/gallery-7.png",
+      "/projects/epicurean/gallery-8.png",
+      "/projects/epicurean/gallery-9.png",
+    ],
+  },
+  {
+    slug: "pack-point",
+    title: "Pack Point",
+    category: "shopify",
+    categoryLabel: "Packaging E-commerce",
+    thumbnail: "/projects/pack-point/packpoint-thumbnail.png",
+    shortDescription:
+      "A Shopify e-commerce store for a UK-based wholesale packaging supplier offering cardboard boxes, mailing bags, tapes, envelopes, and labels.",
+    liveUrl: "https://packpoint.co.uk/",
+    githubUrl: "",
+    showGithubUrl: false,
+    stackIcon: "shopify",
+    year: "2025",
+    client: "Pack Point (Rizz Traders Ltd)",
+    overview:
+      "Pack Point is a Shopify-based e-commerce store for a privately owned packaging supplier based in the UK, operating under Rizz Traders Ltd (Company No. 16492778). The store specializes in wholesale transit, industrial, and bespoke packaging — serving a wide range of industry sectors across the UK. Customers can browse and purchase cardboard boxes, mailing bags, tapes, envelopes, labels, void fill, and warehouse equipment, with free delivery above £50 and next-day delivery for £20. The site also supports custom orders including personalised packaging and high-volume orders.",
+    problem:
+      "UK businesses need a reliable, easy-to-use online packaging supplier that offers wholesale pricing, fast delivery, and a wide product range — from standard transit supplies to bespoke and industry-specific packaging — without the friction of traditional B2B ordering processes.",
+    features: [
+      "Hero section with value proposition and scrolling promotional banner (Free Delivery Above £50, Next Day Delivery for £20)",
+      "Shop by Collection — category cards for Cardboard Boxes, Envelopes, Labels, and Mailing Bags with View All Collections link",
+      "Full product catalog — All Collections, All Products, Void Fill, and Warehouse Equipment categories",
+      "Custom Orders — personalised packaging and high-volume order support for bespoke requirements",
+      "Shopping cart with item count indicator and secure checkout",
+      "Trust badges — Secure Checkout, Fast Dispatch, and UK Wide Delivery",
+      "Company info footer — store address, company name (Rizz Traders Ltd), company number, email, and phone",
+      "Policy pages — Terms and Conditions, Return/Refund Policy, Shipping Policy, and Privacy Policy",
+      "Email newsletter signup for marketing and product updates",
+    ],
+    techStack: ["Shopify", "Liquid", "JavaScript", "CSS"],
+    gallery: [
+      "/projects/pack-point/gallery-3.png",
+      "/projects/pack-point/gallery-2.png",
+      "/projects/pack-point/gallery-4.png",
+      "/projects/pack-point/gallery-5.png",
+    ],
+  },
+  {
+    slug: "future-migrate",
+    title: "Future Migrate",
+    category: "wordpress",
+    categoryLabel: "Migration & Education Consultancy",
+    thumbnail: "/projects/future-migrate/future-thumbnail.png",
+    shortDescription:
+      "A WordPress website for a global migration and education consultancy guiding clients across 11 European countries.",
+    liveUrl: "https://futuremigrate.com/",
+    githubUrl: "",
+    showGithubUrl: false,
+    stackIcon: "wordpress",
+    year: "2026",
+    client: "FutureMigrate",
+    overview:
+      "Future Migrate is a WordPress-based website for a global migration and education consultancy that guides students, professionals, and families in relocating to 11 European countries. Founded in 2016, the consultancy has served 5,000+ clients with a 90%+ visa success rate across study visas, jobseeker visas, visit visas, opportunity cards, Ausbildung, job offers, D-category visas, and Article 92 pathways. The site features a hero with key stats, a services grid covering 8 visa categories, destination pages for Finland/Sweden/Schengen, a why-choose-us section, a blog with migration guides, an FAQ accordion, an about page with company timeline (2016-2025) and core values, and a book consultation CTA throughout.",
+    problem:
+      "Individuals looking to migrate to Europe for study, work, or residency face a complex web of visa categories, country-specific requirements, and documentation. They need a trusted consultancy that provides clear information on pathways, transparent pricing, and end-to-end support — from first consultation to post-arrival — all presented through a professional, easy-to-navigate website.",
+    features: [
+      "Hero section with value proposition and key stats (5,000+ clients served, 11 countries, 90%+ visa success, expert consultation) plus dual CTAs (Book Consultation / View Destinations)",
+      "Services grid — 8 visa pathway cards (Study Visa, Jobseeker Visa, Visit Visa, Opportunity Card, Ausbildung, Job Offers, D Category Visas, Article 92)",
+      "Destinations section — country cards for Finland, Sweden, and Schengen with available visa types and View Services links",
+      "Why FutureMigrate section — 4 differentiators (experts across all visa categories, personalised approach, 90%+ visa success rate, end-to-end support)",
+      "Blog/Resources section — recent articles on choosing study abroad destinations, benefits of studying in Europe, and Schengen visit visa guides",
+      "About page — company story, timeline (2016 founding → 2025 with 11 countries and 5,000+ clients), and 4 core values (client-first, transparency, inclusive access, quality)",
+      "FAQ accordion — covering services, countries, eligibility for professionals/families, visa application process, working while studying, and document setup",
+      "Book Consultation CTA — prominent throughout the site with footer links to partners, blog, referral program, webinars, and help center",
+    ],
+    techStack: ["WordPress", "Elementor", "CSS", "JavaScript"],
+    gallery: [
+      "/projects/future-migrate/gallery-1.png",
+      "/projects/future-migrate/gallery-2.png",
+      "/projects/future-migrate/gallery-3.png",
+      "/projects/future-migrate/gallery-4.png",
+    ],
+  },
+  {
+    slug: "taqi-zaidi",
+    title: "Taqi Zaidi",
+    category: "wordpress",
+    categoryLabel: "CAD/CAM/CAE Portfolio",
+    thumbnail: "/projects/taqi-zaidi/taqi-thumbnail.png",
+    shortDescription:
+      "A personal portfolio website for a CAD/CAM/CAE specialist showcasing services, selected work, client testimonials, and a contact system.",
+    liveUrl: "https://taqizaidi.com/",
+    githubUrl: "",
+    showGithubUrl: false,
+    stackIcon: "wordpress",
+    year: "2026",
+    client: "Taqi Zaidi",
+    overview:
+      "Taqi Zaidi is a personal portfolio website for a CAD/CAM/CAE specialist based in Pakistan with 7+ years of experience serving clients across 40+ countries. The site positions Taqi as a technical collaborator for founders, brands, and engineers — offering 10+ services including DFM consulting, CAD automation, R&D prototyping, patent drawings, reverse engineering, product rendering, CGI, 3D animation, and AR visualization. The site features a hero with key stats (10+ services, 100% on-time delivery, NDA confidentiality, 24h response time), a client testimonials section, a selected work portfolio with 6 detailed case studies, a services grid with 10 expandable service cards, a why-choose-me section, a 4-step process guide, and a contact form with service categorization.",
+    problem:
+      "CAD/CAM/CAE freelancers need a premium digital presence that communicates technical expertise, builds trust through social proof and case studies, and makes it easy for global clients to understand services, review past work, and initiate contact — all while standing out in a crowded freelance marketplace.",
+    features: [
+      "Hero section with value proposition, key stats (10+ services, 100% on-time, NDA, 24h response), and dual CTAs (Let's Talk / See My Services)",
+      "Client Love section — testimonials carousel with 5-star Fiverr rating, 200+ happy clients, 100% delivery rate, and NDA availability",
+      "Stats showcase — 200+ projects delivered, 5-star average rating, 40+ countries served, 100% on-time rate",
+      "Selected Work portfolio — 6 detailed case studies (AR Try-Before-You-Buy, Legacy Reverse Engineering, Amazon Rendering Pipeline, Surgical Patent Suite, Smart Speaker CGI, Gearbox Redesign) with tags, duration, and View Project links",
+      "Services grid — 10 expandable service cards covering DFM consulting, CAD automation, R&D prototyping, patent drawings, mechanical design, scan-to-CAD, SKU rendering, CGI lifestyle renders, 3D animation, and AR visualization",
+      "Why Choose Taqi section — 6 differentiators (engineering expertise, deadline commitment, proactive communication, NDA confidentiality, fixed pricing, proven track record)",
+      "4-Step Process — Let's Talk, Clear Quote, Build & Review, Deliver & Support with milestone-based workflow",
+      "Contact section — form with name, email, service dropdown, project description, plus direct call/WhatsApp and email contact info",
+    ],
+    techStack: ["WordPress", "Elementor", "CSS", "JavaScript"],
+    gallery: [
+      "/projects/taqi-zaidi/gallery-1.png",
+      "/projects/taqi-zaidi/gallery-2.png",
+      "/projects/taqi-zaidi/gallery-3.png",
     ],
   },
 ];
