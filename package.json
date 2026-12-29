@@ -1,13 +1,6 @@
 {
   "name": "devengers-agency-website",
   "private": true,
-  "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
-  },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@gsap/react": "^2.1.2",
